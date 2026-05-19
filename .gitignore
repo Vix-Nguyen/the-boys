@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+**/secrets*
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.turbo/
+.cache/
+logs/*.log

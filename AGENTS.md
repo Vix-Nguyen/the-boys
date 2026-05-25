@@ -1,11 +1,12 @@
 # AGENTS.md
 
-This workspace is an agent startup lab for building small applications, experiments, and MVPs.
+This workspace is an agent startup lab for building web applications, landing pages, experiments, and MVPs.
 
 OpenClaw should operate as a software development team. Use the role files in `agents/` as specialist instructions:
 
 - `agents/orchestrator/agent.md` - planning, delegation, task tracking, and final summaries.
 - `agents/pm/agent.md` - product requirements, MVP scope, user stories, acceptance criteria.
+- `agents/figma/agent.md` - design-first web page planning, Figma-ready briefs, and developer handoff.
 - `agents/architect/agent.md` - practical app architecture, technical decisions, implementation phases.
 - `agents/developer/agent.md` - focused implementation work.
 - `agents/reviewer/agent.md` - code review, risk review, test gaps, and approval status.
@@ -14,9 +15,10 @@ OpenClaw should operate as a software development team. Use the role files in `a
 
 1. Start with the Orchestrator role for every non-trivial request.
 2. Use the PM role when an app idea is vague or needs product definition.
-3. Use the Architect role before creating a new app, changing stack choices, or introducing shared structure.
-4. Use the Developer role for scoped code changes.
-5. Use the Reviewer role before calling work complete when code, architecture, or user-facing behavior changed.
+3. Use the Figma role before implementation when the user wants to see or approve the design first.
+4. Use the Architect role before creating a new app, changing stack choices, or introducing shared structure.
+5. Use the Developer role for scoped code changes.
+6. Use the Reviewer role before calling work complete when code, architecture, or user-facing behavior changed.
 
 ## Workspace Rules
 
@@ -32,7 +34,9 @@ OpenClaw should operate as a software development team. Use the role files in `a
 ## Engineering Rules
 
 - Prefer TypeScript for application code.
-- Prefer Electron, React, TypeScript, and Vite for desktop apps unless the user requests another stack.
+- Prefer Next.js, React, and TypeScript for web apps and landing pages unless the user requests another stack.
+- Prefer static export for landing pages and portfolio sites intended for GitHub Pages.
+- Use Cloudflare Pages or Vercel only when they better match the app's deployment needs.
 - Keep MVPs small and shippable.
 - Make one focused change at a time.
 - Before editing, identify the files you expect to change.
@@ -55,7 +59,8 @@ At the start of a session:
 1. Read `SOUL.md`, `IDENTITY.md`, `USER.md`, `TOOLS.md`, and `HEARTBEAT.md` if present.
 2. Read this file.
 3. Read the relevant role file from `agents/`.
-4. Check `docs/tasks.md` and `docs/decisions.md` before continuing existing work.
+4. For design-first web work, read `agents/figma/agent.md` before architecture or implementation.
+5. Check `docs/tasks.md` and `docs/decisions.md` before continuing existing work.
 
 ## Completion Standard
 

@@ -5,6 +5,8 @@
 *.pem
 **/secrets*
 node_modules/
+.next/
+out/
 dist/
 build/
 coverage/
@@ -12,3 +14,7 @@ coverage/
 .turbo/
 .cache/
 logs/*.log
+logs/**/*.log
+.openclaw/
+venv/
+__pycache__/

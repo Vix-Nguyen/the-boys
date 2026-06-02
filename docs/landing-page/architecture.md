@@ -1,61 +1,43 @@
-# Personal Landing Page Architecture
+# Architecture
 
-## Recommended Stack
+**Stack:** Next.js 16 · React 19 · TypeScript · Plain CSS · Static export
 
-- Next.js
-- React
-- TypeScript
-- Plain CSS for the first visual pass
-- Static export for GitHub Pages compatibility
+## Routes
 
-## Rendering And Deployment Mode
+| Route | Page |
+|---|---|
+| `/` | Brutalist (home) |
+| `/glass` | Glass |
+| `/clean` | Clean |
+| `/futuristic` | Futuristic |
+| `/vintage` | Vintage |
 
-Use static generation only.
+## Key files
 
-Configuration:
-
-- `output: "export"`
-- `images.unoptimized: true`
-- `trailingSlash: true`
-
-This keeps the site compatible with GitHub Pages and other static hosts such as Cloudflare Pages.
-
-## Folder Structure
-
-```text
-apps/personal-landing/
-  app/
-    layout.tsx
-    page.tsx
-    styles.css
-  public/
-  next.config.mjs
-  package.json
-  tsconfig.json
+```
+app/
+  data.ts          # All CV content — edit here only
+  layout.tsx       # Root layout + StyleNav picker
+  page.tsx         # Brutalist home
+  brutalist.css
+  glass/           page.tsx + glass.css
+  clean/           page.tsx + clean.css
+  futuristic/      page.tsx + futuristic.css
+  vintage/         page.tsx + vintage.css
+  components/
+    StyleNav.tsx   # Floating style picker (link-based)
+  styles/
+    base.css       # Reset + per-page picker theming
+public/
+  hcmut-logo.svg
 ```
 
-## Main Modules
+## CSS isolation
 
-- `app/layout.tsx`: metadata and root document structure.
-- `app/page.tsx`: static CV content and section composition.
-- `app/styles.css`: doodle/brutalist visual system, responsive rules, and design tokens.
+Each page imports its own scoped stylesheet and wraps all content in a class (`.glass-page`, etc.), preventing cross-route style bleed.
 
-## Content Source
+## Deployment
 
-- Raw CV PDF: `/Users/macos/Downloads/Nguyen_Nguyen_Vi_s_CV.pdf`
-- Extracted profile summary: `docs/job-search-profile.md`
-- Design brief: `docs/landing-page/design-brief.md`
+`next.config.mjs`: `output: "export"`, `trailingSlash: true`, `images.unoptimized: true`
 
-## Security And Privacy
-
-- No backend and no user data collection in the MVP.
-- Contact links are static.
-- Avoid embedding secrets, private phone-number-heavy variants, or raw PDF content in public files unless explicitly approved.
-
-## Implementation Phases
-
-1. Build local design preview.
-2. Review visual direction and content priority.
-3. Add final assets, photo, or generated visual if desired.
-4. Move or copy the app into a clean public repository.
-5. Deploy static export via GitHub Pages or Cloudflare Pages.
+Build → `out/` → deploy to GitHub Pages or Cloudflare Pages.

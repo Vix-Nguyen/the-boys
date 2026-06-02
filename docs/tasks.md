@@ -1,55 +1,49 @@
 # Tasks
 
-## Active
+## Next — Sub-agent fixes (one agent per page)
 
-### Job Search Assistant
-- [x] Extract CV summary for job matching.
-- [x] Create job-search profile under `docs/`.
-- [x] Create reusable daily job-search prompt under `prompts/`.
-- [x] Create OpenClaw cron job to report matched jobs to Discord.
-- [x] Add job-hunting workflow, tracker, Discord command prompts, and log folder guidance.
-- [x] Add job-search improvement loop and daily heartbeat plan.
-- [x] Schedule daily job-search heartbeat at 09:30 Asia/Ho_Chi_Minh.
-- [x] Add seen-jobs registry so daily reports prioritize new jobs.
-- [ ] Run or verify the first job-search report. Manual run on 2026-05-20 timed out during model startup; cron was updated to use `openrouter/free`, low thinking, 1800s timeout, and Discord failure alerts.
-- [ ] Decide whether to build a lightweight job collector script for ITviec and TopCV to reduce live-agent timeout risk.
+Each page has a plan file in `docs/landing-page/pages/`. Read overview first.
 
-### OpenClaw Operations
-- [x] Add `skills/openclaw-gateway` for start, stop, restart, and status checks.
-- [x] Update engineering agents to web-first Next.js defaults and add Figma Agent.
+### Pre-work (do before spawning agents)
+- [x] Remove bento from data.ts STYLES + StyleNav + base.css
+- [x] Delete app/bento/ — PENDING (app/bento still exists, delete it)
+- [x] Update all plan docs with root cause analysis
 
-### Personal Landing Page
-- [x] Extract raw CV content from `/Users/macos/Downloads/Nguyen_Nguyen_Vi_s_CV.pdf`.
-- [x] Create design brief for doodle/brutalist CV landing page.
-- [x] Create local Next.js static-export preview under `apps/personal-landing`.
-- [x] Verify production build.
-- [x] Install typography skill and revise text hierarchy.
-- [x] Add HCMUT logo to the education section.
-- [x] Add landing-page retrospective.
-- [ ] Review localhost preview and decide visual/content revisions.
-- [ ] Connect Figma MCP or translate approved preview into a Figma file.
-- [ ] Add animation after static hierarchy is approved.
+### Sub-agent tasks (independent, run in parallel)
 
-### In Progress
-- Test WebSocket server
-- [x] Server running on port 3001
-- [x] Frontend running on port 3000
+- [ ] **Neo-Brutalism** `/` — Scope ALL brutalist.css rules under `.brutalist-page`
+      Plan: `docs/landing-page/pages/neo-brutalism.md`
+      This fixes bleed for all other pages too.
 
-### Done
-- [x] Create product spec for chat app
-- [x] Design architecture (client-server)
-- [x] Scaffold Electron + React + TypeScript app
-- [x] Implement WebSocket server
-- [x] Build chat UI components
+- [ ] **Minimalist** `/minimal` — Rebuild as Linear.app dark style
+      Plan: `docs/landing-page/pages/minimalist.md`
+      Replace light #fafafa with dark #0a0a0a, indigo accent, centered hero glow.
 
-## Next
+- [ ] **Glassmorphism** `/glass` — Change gradient to dark/black
+      Plan: `docs/landing-page/pages/glassmorphism.md`
+      Replace purple→pink→teal with dark space gradient.
 
-- Define the first application idea.
-- Create Figma-ready design brief for the CV landing page.
-- Create a product spec for the selected app.
-- Choose the app architecture and scaffold it under `apps/`.
+- [ ] **Vintage** `/vintage` — Fix closing section class clash + responsive
+      Plan: `docs/landing-page/pages/vintage.md`
+      Rename `.closing` → `.v-closing`, verify `.crest` not clashing, fix mobile.
+
+### After all agents done
+- [ ] `npm run build` — clean pass
+- [ ] Screenshot all 4 routes, verify no bleed
+- [ ] Deploy to GitHub Pages
+- [ ] (Optional) Animation pass
 
 ## Done
 
-- Set up OpenClaw workspace agent-team files.
-- Created role files for Orchestrator, PM, Figma, Architect, Developer, and Reviewer.
+- [x] Extract CV content → `app/data.ts`
+- [x] Build brutalist home page (`/`)
+- [x] Build Glass, Clean, Futuristic, Vintage pages (first pass)
+- [x] Floating style picker (StyleNav) — link-based, themed per page
+- [x] Static export config + production build verified
+- [x] README at `apps/personal-landing/README.md`
+- [x] Per-page plan files → `docs/landing-page/pages/`
+- [x] Style overhaul — 5 pages first pass
+- [x] Rename routes: clean→/minimal, futuristic→/bento (bento later removed)
+- [x] Root cause identified: brutalist.css has unscoped global CSS → all bleed
+- [x] Decisions: remove bento, minimalist=Linear dark, glass=black gradient
+- [x] data.ts + base.css + StyleNav updated (4 styles, bento removed)

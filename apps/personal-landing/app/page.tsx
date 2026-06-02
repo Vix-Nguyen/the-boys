@@ -1,63 +1,5 @@
-const metrics = [
-  ["4", "years of experience"],
-  ["14", "departments supported"],
-  ["100", "internal users"],
-  ["400", "daily transactions"],
-  ["97%", "test coverage"]
-];
-
-const experiences = [
-  {
-    role: "Founding Software Engineer",
-    company: "Glacis Inc",
-    period: "12/2025 - 04/2026",
-    accent: "yellow",
-    bullets: [
-      "Built an AI logistics platform with workflow automation, SOPs, and a real-time Control Tower.",
-      "Created workflow versioning so teams could edit, roll back, and ship safely.",
-      "Improved production security, including prompt-injection, XSS, CSP, and multi-tenant auth risks.",
-      "Added WorkOS SSO for enterprise onboarding."
-    ]
-  },
-  {
-    role: "Software Engineer",
-    company: "Bosch Global Software Technologies Vietnam",
-    period: "02/2024 - 11/2025",
-    accent: "mint",
-    bullets: [
-      "Built Django systems for manufacturing, accounting, and warehouse teams across 14 departments.",
-      "Created React/TypeScript interfaces for internal LLM tools used by leadership and finance teams.",
-      "Improved FastAPI services with Redis for more reliable backend performance.",
-      "Shipped production apps with VMs, OpenShift, Azure DevOps, and deployment scripts."
-    ]
-  },
-  {
-    role: "Back-end Developer",
-    company: "Novobi JSC",
-    period: "04/2022 - 09/2023",
-    accent: "coral",
-    bullets: [
-      "Developed 12 Odoo modules for inventory, manufacturing, sales, purchase, and e-commerce.",
-      "Connected Odoo with Shopify, Amazon, and eBay through custom APIs.",
-      "Trained 6 client stakeholders and helped build a 97% coverage testing setup."
-    ]
-  }
-];
-
-const strengths = [
-  ["AI workflow systems", "Workflow builders, LLM tools, prompt-injection mitigation, and automation logic."],
-  ["Internal tools", "Manufacturing, accounting, warehouse, and leadership-facing systems people actually used."],
-  ["Full-stack delivery", "React, TypeScript, Django, FastAPI, Tailwind, Alpine.js, REST APIs, and testing."],
-  ["Cloud deployments", "Docker, Kubernetes, AWS, Azure, OpenShift, Azure DevOps, VMs, and release scripts."]
-];
-
-const skillGroups = [
-  ["Backend", ["Python", "Django", "FastAPI", "Odoo", "Go Fiber", "REST APIs"]],
-  ["Frontend", ["React", "TypeScript", "JavaScript", "Alpine.js", "Tailwind CSS", "React Flow"]],
-  ["AI + Workflow", ["Agentic workflows", "LLM tools", "Automation systems", "Prompt-injection mitigation"]],
-  ["Cloud + DevOps", ["Docker", "Kubernetes", "AWS", "Azure", "OpenShift", "Azure DevOps"]],
-  ["Data", ["PostgreSQL", "MySQL", "SQL Server", "Redis"]]
-];
+import "./brutalist.css";
+import { profile, metrics, experiences, strengths, skillGroups, education } from "./data";
 
 function DoodlePanel() {
   return (
@@ -80,116 +22,108 @@ function DoodlePanel() {
   );
 }
 
-export default function Home() {
+export default function BrutalistHome() {
   return (
-    <main>
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">Ho Chi Minh City · Full-stack · AI automation</p>
-          <h1>Vi Nguyen</h1>
-          <p className="lede">
-            I build web systems and AI workflow tools with React, TypeScript, Python,
-            Django, FastAPI, and cloud deployment experience.
-          </p>
-          <div className="hero-actions" aria-label="Contact links">
-            <a href="mailto:nguyenvipy@gmail.com" className="button primary">Email me</a>
-            <a href="https://github.com/Vix-Nguyen" className="button" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://linkedin.com/in/vi-nguyen-nguyen" className="button" target="_blank" rel="noreferrer">LinkedIn</a>
+    <main className="brutalist-page">
+      <div className="wrap">
+        <section className="hero">
+          <div className="hero-copy">
+            <p className="eyebrow">{profile.location} · {profile.tagline}</p>
+            <h1>{profile.name}</h1>
+            <p className="lede">{profile.lede}</p>
+            <div className="hero-actions" aria-label="Contact links">
+              <a href={`mailto:${profile.email}`} className="button primary">Email me</a>
+              <a href={profile.github} className="button" target="_blank" rel="noreferrer">GitHub</a>
+              <a href={profile.linkedin} className="button" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
           </div>
-        </div>
-        <DoodlePanel />
-      </section>
+          <DoodlePanel />
+        </section>
 
-      <section className="metric-strip" aria-label="Career proof metrics">
-        {metrics.map(([value, label]) => (
-          <article className="metric" key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </article>
-        ))}
-      </section>
-
-      <section className="section-block">
-        <div className="section-heading">
-          <span>01</span>
-          <h2>Experience that already shipped</h2>
-          <p className="section-note">
-            Selected work from logistics, manufacturing, accounting, e-commerce, and internal AI tools.
-          </p>
-        </div>
-        <div className="timeline">
-          {experiences.map((item) => (
-            <article className={`timeline-item ${item.accent}`} key={`${item.company}-${item.role}`}>
-              <div>
-                <p className="period">{item.period}</p>
-                <h3>{item.role}</h3>
-                <p className="company">{item.company}</p>
-              </div>
-              <ul>
-                {item.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+        <section className="metric-strip" aria-label="Career proof metrics">
+          {metrics.map((m) => (
+            <article className="metric" key={m.label}>
+              <strong>{m.value}</strong>
+              <span>{m.label}</span>
             </article>
           ))}
-        </div>
-      </section>
+        </section>
 
-      <section className="section-block">
-        <div className="section-heading">
-          <span>02</span>
-          <h2>Where I am strongest</h2>
-          <p className="section-note">
-            Practical engineering areas where I can contribute quickly.
-          </p>
-        </div>
-        <div className="strength-grid">
-          {strengths.map(([title, body]) => (
-            <article className="brutal-card" key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="section-block">
+          <div className="section-heading">
+            <span>01</span>
+            <h2>Experience that already shipped</h2>
+            <p className="section-note">
+              Selected work from logistics, manufacturing, accounting, e-commerce, and internal AI tools.
+            </p>
+          </div>
+          <div className="timeline">
+            {experiences.map((item) => (
+              <article className={`timeline-item ${item.accent}`} key={`${item.company}-${item.role}`}>
+                <div>
+                  <p className="period">{item.period}</p>
+                  <h3>{item.role}</h3>
+                  <p className="company">{item.company}</p>
+                </div>
+                <ul>
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <section className="section-block skill-section">
-        <div className="section-heading">
-          <span>03</span>
-          <h2>Skill wall</h2>
-          <p className="section-note">
-            Tools I have used across shipped products and internal systems.
-          </p>
-        </div>
-        <div className="skill-wall">
-          {skillGroups.map(([group, skills]) => (
-            <article className="skill-group" key={group as string}>
-              <h3>{group}</h3>
-              <div>
-                {(skills as string[]).map((skill) => (
-                  <span className="skill-pill" key={skill}>{skill}</span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="section-block">
+          <div className="section-heading">
+            <span>02</span>
+            <h2>Where I am strongest</h2>
+            <p className="section-note">Practical engineering areas where I can contribute quickly.</p>
+          </div>
+          <div className="strength-grid">
+            {strengths.map((s) => (
+              <article className="brutal-card" key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <section className="closing">
-        <div className="education-copy">
-          <p className="eyebrow">Education + extras</p>
-          <h2>Computer Science graduate from HCMUT.</h2>
-          <p>
-            Azure Data Engineer Associate. TOEIC 870. Zalo AI Challenge 2020 honorable mention,
-            Top 12.
-          </p>
-        </div>
-        <div className="university-card" aria-label="Ho Chi Minh City University of Technology">
-          <img src="/hcmut-logo.svg" alt="HCMUT logo" />
-          <span>HCMUT</span>
-        </div>
-        <a href="mailto:nguyenvipy@gmail.com" className="button primary">Let&apos;s talk</a>
-      </section>
+        <section className="section-block skill-section">
+          <div className="section-heading">
+            <span>03</span>
+            <h2>Skill wall</h2>
+            <p className="section-note">Tools I have used across shipped products and internal systems.</p>
+          </div>
+          <div className="skill-wall">
+            {skillGroups.map((g) => (
+              <article className="skill-group" key={g.group}>
+                <h3>{g.group}</h3>
+                <div>
+                  {g.skills.map((skill) => (
+                    <span className="skill-pill" key={skill}>{skill}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="closing">
+          <div className="education-copy">
+            <p className="eyebrow">Education + extras</p>
+            <h2>{education.degree} from {education.shortSchool}.</h2>
+            <p>{education.highlights.join(". ")}.</p>
+          </div>
+          <div className="university-card" aria-label={education.school}>
+            <img src={education.logo} alt="HCMUT logo" />
+            <span>{education.shortSchool}</span>
+          </div>
+          <a href={`mailto:${profile.email}`} className="button primary">Let&apos;s talk</a>
+        </section>
+      </div>
     </main>
   );
 }

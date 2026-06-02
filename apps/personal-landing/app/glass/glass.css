@@ -1,0 +1,207 @@
+/* ═══════ GLASSMORPHISM PAGE (/glass) — iOS / visionOS ═══════ */
+.glass-page {
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-strong: rgba(255, 255, 255, 0.2);
+  --stroke: rgba(255, 255, 255, 0.28);
+  --blur: blur(22px) saturate(1.7);
+
+  color: var(--text);
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Inter, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  background: linear-gradient(135deg, #080814 0%, #0d0d2e 50%, #14081e 100%) fixed;
+  background-size: cover;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 80px;
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+
+/* soft floating light blobs for extra depth */
+.glass-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(40% 40% at 18% 22%, rgba(255, 255, 255, 0.25), transparent 70%),
+    radial-gradient(36% 36% at 82% 14%, rgba(255, 120, 220, 0.3), transparent 70%),
+    radial-gradient(45% 45% at 70% 88%, rgba(80, 220, 255, 0.25), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-page .wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, calc(100% - 36px));
+  margin: 0 auto;
+  padding-top: 96px;
+}
+
+.glass-page h1,
+.glass-page h2,
+.glass-page h3,
+.glass-page p { margin: 0; }
+
+/* shared glass surface */
+.glass-page .panel {
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Hero */
+.glass-page .hero {
+  display: grid;
+  gap: 22px;
+  padding: 44px;
+  margin-bottom: 22px;
+}
+
+.glass-page .chip {
+  justify-self: start;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.glass-page .hero h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+}
+
+.glass-page .hero .lede {
+  max-width: 640px;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.glass-page .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+.glass-page .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.glass-page .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.3); }
+.glass-page .btn.solid { background: rgba(255, 255, 255, 0.92); color: #1a1140; }
+
+/* Bento grid */
+.glass-page .bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.glass-page .tile { padding: 26px; }
+.glass-page .tile .num {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.glass-page .tile .cap { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+.glass-page .section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 38px 4px 18px;
+}
+
+/* Experience cards */
+.glass-page .xp-list { display: grid; gap: 18px; }
+.glass-page .xp { padding: 28px; display: grid; gap: 14px; }
+.glass-page .xp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.glass-page .xp-date {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.glass-page .xp h3 { font-size: 1.3rem; font-weight: 650; }
+.glass-page .xp .co { color: var(--muted); font-weight: 500; }
+.glass-page .xp ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.glass-page .xp li { color: rgba(255, 255, 255, 0.86); line-height: 1.5; }
+
+/* strengths + skills bento */
+.glass-page .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.glass-page .s-card { padding: 26px; }
+.glass-page .s-card h3 { font-size: 1.12rem; font-weight: 650; margin-bottom: 8px; }
+.glass-page .s-card p { color: var(--muted); line-height: 1.5; }
+
+.glass-page .skills { display: grid; gap: 18px; }
+.glass-page .skill-block { padding: 24px; }
+.glass-page .skill-block h3 { font-size: 1rem; font-weight: 650; margin-bottom: 14px; }
+.glass-page .pills { display: flex; flex-wrap: wrap; gap: 9px; }
+.glass-page .pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--stroke);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* education / closing */
+.glass-page .edu {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 38px;
+  margin-top: 22px;
+}
+.glass-page .edu h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+.glass-page .edu p { color: var(--muted); line-height: 1.55; max-width: 560px; margin-bottom: 18px; }
+.glass-page .edu .logo-badge {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  width: 132px;
+  height: 132px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.glass-page .edu .logo-badge img { width: 76px; height: 76px; object-fit: contain; }
+.glass-page .edu .logo-badge span { color: #1a1140; font-weight: 800; font-size: 0.82rem; }
+
+@media (max-width: 900px) {
+  .glass-page .bento { grid-template-columns: repeat(2, 1fr); }
+  .glass-page .grid-2 { grid-template-columns: 1fr; }
+  .glass-page .edu { grid-template-columns: 1fr; }
+  .glass-page .hero { padding: 30px; }
+}
+@media (max-width: 520px) {
+  .glass-page .bento { grid-template-columns: 1fr 1fr; }
+  .glass-page .wrap { padding-top: 80px; }
+}

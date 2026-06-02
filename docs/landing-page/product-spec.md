@@ -1,55 +1,28 @@
-# Personal Landing Page Product Spec
+# Product Spec
 
-## Objective
+**Owner:** Nguyen Nguyen Vi  
+**Purpose:** Personal portfolio for hiring managers, engineering leads, and startup founders.
 
-Create a personal landing page for Nguyen Nguyen Vi that presents him as a middle full-stack software engineer focused on React/TypeScript, Python backends, cloud deployments, and AI-driven automation.
+## What it is
 
-## Target Audience
+A CV/portfolio site rendered in **five distinct visual styles** the visitor can switch between. Same real facts on every page, completely different design.
 
-- Hiring managers looking for full-stack, backend, or AI automation engineers.
-- Startup founders or technical leads evaluating practical engineering ability.
-- Recruiters screening for Python, Django, FastAPI, React, TypeScript, and cloud deployment experience.
+## Five styles
 
-## Positioning
+| Style | Route | Feel |
+|---|---|---|
+| Brutalist | `/` | Ink borders, doodle panel, hard shadows |
+| Glass | `/glass` | Frosted panels, vivid gradient, bento grid |
+| Clean | `/clean` | Dark minimal, Linear-inspired, centered |
+| Futuristic | `/futuristic` | Neon HUD, monospace, space grid |
+| Vintage | `/vintage` | Serif, aged paper, editorial masthead |
 
-Primary message:
+## Sections (every page)
 
-Nguyen Nguyen Vi is a full-stack software engineer who builds enterprise web systems, AI workflows, and automation-heavy internal tools.
+Hero → Metrics → Experience → Strengths → Skills → Education / contact
 
-Supporting proof:
+## Constraints
 
-- 4 years of software engineering experience.
-- Built an AI-driven logistics platform with workflow automation, SOPs, Control Tower UI, WorkOS SSO, and production security hardening.
-- Built manufacturing, accounting, warehouse, and internal LLM systems at Bosch serving 14 departments and 100 active users.
-- Built Odoo modules and commerce integrations processing 400 transactions daily.
-
-## MVP Scope
-
-- One-page responsive landing page.
-- Doodle/brutalist visual direction inspired by PostHog-like playfulness.
-- Hero section with name, role, positioning, primary CTA, and contact links.
-- Impact metrics section.
-- Experience timeline.
-- Project/strength cards.
-- Skills grouped by domain.
-- Education, certificates, and achievement highlights.
-- Contact section.
-- Static export-ready Next.js setup for GitHub Pages.
-
-## Non-Goals
-
-- Blog engine.
-- CMS.
-- Backend/API routes.
-- Authentication.
-- Dark mode unless it fits the first design pass.
-- Real Figma file generation before Figma MCP is connected.
-
-## Acceptance Criteria
-
-- Page runs locally on port 3000.
-- Page is readable on mobile and desktop.
-- Page uses real CV content and does not invent employers, dates, or credentials.
-- Design has doodle/brutalist character without reducing readability.
-- Next.js config supports static export for later GitHub Pages deployment.
-- Design handoff exists under `docs/landing-page/design-brief.md`.
+- Static export only — no server, no API routes, no auth
+- No invented CV facts — edit `app/data.ts` only
+- Mobile readable on all five styles

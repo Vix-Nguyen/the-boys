@@ -1,0 +1,348 @@
+/* ═══════ MINIMALIST PAGE (/minimal) — Linear.app dark style ═══════ */
+.minimalist-page {
+  --bg:     #0a0a0a;
+  --panel:  #111111;
+  --line:   rgba(255, 255, 255, 0.08);
+  --text:   #ededed;
+  --muted:  #6b7280;
+  --accent: #5e6ad2;
+
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  font-family: Inter, -apple-system, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  /* defensive override for brutalist global main{width} */
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.minimalist-page .wrap {
+  width: min(880px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.minimalist-page h1,
+.minimalist-page h2,
+.minimalist-page h3,
+.minimalist-page p,
+.minimalist-page ul { margin: 0; }
+
+/* ── Hero ── */
+.minimalist-page .m-hero {
+  position: relative;
+  text-align: center;
+  padding: 150px 0 90px;
+  overflow: hidden;
+}
+
+.minimalist-page .m-hero::before {
+  content: "";
+  position: absolute;
+  top: -10%; left: 50%;
+  transform: translateX(-50%);
+  width: 760px; height: 520px;
+  max-width: 120vw;
+  background: radial-gradient(ellipse at center, rgba(94, 106, 210, .4) 0%, transparent 62%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.minimalist-page .m-hero > * { position: relative; z-index: 1; }
+
+.minimalist-page .m-hero-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.minimalist-page .m-hero-name {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, .65));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 12px;
+}
+
+.minimalist-page .m-hero-role {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+.minimalist-page .m-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.minimalist-page .m-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 140ms, background 140ms;
+  cursor: pointer;
+}
+
+.minimalist-page .m-btn-solid {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+}
+
+.minimalist-page .m-btn-solid:hover { opacity: 0.85; }
+
+.minimalist-page .m-btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.minimalist-page .m-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Metrics strip ── */
+.minimalist-page .m-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.minimalist-page .m-metric {
+  padding: 28px 8px;
+  text-align: center;
+}
+
+.minimalist-page .m-metric + .m-metric {
+  border-left: 1px solid var(--line);
+}
+
+.minimalist-page .m-metric-val {
+  display: block;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.minimalist-page .m-metric-lbl {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* ── Shared section ── */
+.minimalist-page .m-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.minimalist-page .m-section-label {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* ── Experience ── */
+.minimalist-page .m-xp-entry {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.minimalist-page .m-xp-entry:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.minimalist-page .m-xp-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+.minimalist-page .m-xp-role {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.minimalist-page .m-xp-company {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.minimalist-page .m-xp-bullets {
+  padding-left: 16px;
+  display: grid;
+  gap: 5px;
+}
+
+.minimalist-page .m-xp-bullets li {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── Strengths ── */
+.minimalist-page .m-strengths {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.minimalist-page .m-strength-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.minimalist-page .m-strength-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.minimalist-page .m-strength-body {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── Skills ── */
+.minimalist-page .m-skill-rows {
+  display: grid;
+  gap: 20px;
+}
+
+.minimalist-page .m-skill-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.minimalist-page .m-skill-group {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  padding-top: 5px;
+}
+
+.minimalist-page .m-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.minimalist-page .m-skill-tag {
+  background: #16171a;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ── Closing ── */
+.minimalist-page .m-closing {
+  padding: 64px 0 96px;
+}
+
+.minimalist-page .m-closing-panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 60px 40px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.minimalist-page .m-closing-panel::before {
+  content: "";
+  position: absolute;
+  top: -30%; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 300px;
+  max-width: 100%;
+  background: radial-gradient(ellipse at center, rgba(94, 106, 210, .3) 0%, transparent 65%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.minimalist-page .m-closing-panel > * { position: relative; z-index: 1; }
+
+.minimalist-page .m-closing-name {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, .6));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.minimalist-page .m-closing-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .minimalist-page .m-hero { padding: 100px 0 60px; }
+
+  .minimalist-page .m-metrics { grid-template-columns: repeat(2, 1fr); }
+  .minimalist-page .m-metric:nth-child(3) { border-left: none; }
+  .minimalist-page .m-metric:last-child {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .minimalist-page .m-xp-entry { grid-template-columns: 1fr; gap: 6px; }
+
+  .minimalist-page .m-strengths { grid-template-columns: 1fr; }
+
+  .minimalist-page .m-skill-row { grid-template-columns: 1fr; gap: 8px; }
+
+  .minimalist-page .m-closing-panel { padding: 40px 24px; }
+}

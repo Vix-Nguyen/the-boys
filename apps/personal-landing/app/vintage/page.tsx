@@ -15,10 +15,6 @@ export default function VintagePage() {
 
         <section className="intro">
           <p>{profile.lede}</p>
-          <p>
-            Four years building enterprise web systems, AI workflows, and automation-heavy
-            internal tools across logistics, manufacturing, and commerce.
-          </p>
           <div className="actions">
             <a href={`mailto:${profile.email}`} className="btn primary">Email me</a>
             <a href={profile.github} className="btn" target="_blank" rel="noreferrer">GitHub</a>

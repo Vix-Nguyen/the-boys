@@ -38,6 +38,7 @@ Each page imports its own scoped stylesheet and wraps all content in a class (`.
 
 ## Deployment
 
-`next.config.mjs`: `output: "export"`, `trailingSlash: true`, `images.unoptimized: true`
+- Raw CV PDF: `docs/Nguyen_Nguyen_Vi_s_CV.pdf`
+- Design brief: `docs/landing-page/design-brief.md`
 
 Build → `out/` → deploy to GitHub Pages or Cloudflare Pages.

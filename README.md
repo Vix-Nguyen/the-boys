@@ -1,50 +1,17 @@
-# Agent Startup Lab
+# nguyen-vi-landing-page
 
-OpenClaw workspace for building small web apps, landing pages, and startup MVPs.
+Source code and docs for Nguyen Nguyen Vi's personal landing page.
 
 ## What Is In This Repo
 
-- `AGENTS.md` - workspace instructions for agent behavior.
-- `agents/` - role prompts for orchestrator, PM, Figma, architect, developer, and reviewer agents.
-- `apps/personal-landing/` - Next.js personal landing page with five distinct visual styles. See [apps/personal-landing/README.md](apps/personal-landing/README.md).
-- `docs/landing-page/` - product spec, architecture notes, and design brief for the landing page.
-- `docs/tasks.md` - workspace task memory.
-- `skills/` - reusable workspace skills, including OpenClaw gateway management.
+- `apps/personal-landing/` - Next.js personal landing page.
+- `docs/landing-page/` - product spec, design brief, architecture, and retrospective.
+- `docs/Nguyen_Nguyen_Vi_s_CV.pdf` - source CV content for the page.
 
-This repository intentionally does not include local runtime state, credentials, virtual environments, `node_modules`, Next.js build output, or OpenClaw private config.
-
-## New Windows PC Setup
-
-Run these steps from PowerShell.
-
-### 1. Install System Dependencies
-
-Install these first:
-
-- Git for Windows: https://git-scm.com/download/win
-- Node.js LTS: https://nodejs.org/
-- OpenClaw CLI, if you want Discord/mobile agent access: https://docs.openclaw.ai/
-
-Verify:
-
-```powershell
-git --version
-node --version
-npm --version
-```
-
-### 2. Clone The Repository
+## Setup
 
 ```powershell
 git clone <GITHUB_REPO_URL>
-cd agent-startup-lab
-```
-
-Replace `<GITHUB_REPO_URL>` with the GitHub URL after this repo is pushed.
-
-### 3. Restore The Landing Page
-
-```powershell
 cd apps\personal-landing
 npm install
 npm run dev
@@ -56,12 +23,13 @@ Open:
 http://localhost:3000
 ```
 
-Build check:
+Build check (static export):
 
 ```powershell
 npm run build
 ```
 
+<<<<<<< Updated upstream
 ### 4. Configure OpenClaw Locally
 
 OpenClaw credentials and Discord tokens are machine-local. Do not commit them to this repo.
@@ -121,4 +89,19 @@ Runtime files intentionally ignored by git:
 - `out/`
 - `venv/`
 - `__pycache__/`
+=======
+## Docs
 
+- [Product spec](docs/landing-page/product-spec.md)
+- [Design brief](docs/landing-page/design-brief.md)
+- [Architecture](docs/landing-page/architecture.md)
+- [Retrospective](docs/landing-page/retrospective.md)
+
+## Agent Team Setup
+
+This repo also showcases an OpenClaw multi-agent dev team setup used to build the landing page:
+>>>>>>> Stashed changes
+
+- `AGENTS.md` - main OpenClaw operating file.
+- `agents/` - role prompts for orchestrator, PM, Figma, architect, developer, and reviewer agents.
+- `skills/openclaw-gateway/` - OpenClaw gateway management skill.

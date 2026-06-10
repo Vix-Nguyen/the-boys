@@ -1,37 +1,69 @@
 /* ═══════ GLASSMORPHISM PAGE (/glass) — iOS / visionOS ═══════ */
 .glass-page {
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.72);
-  --glass: rgba(255, 255, 255, 0.12);
-  --glass-strong: rgba(255, 255, 255, 0.2);
-  --stroke: rgba(255, 255, 255, 0.28);
+  --text: #f3fbf5;
+  --muted: rgba(238, 250, 242, 0.72);
+  /* faint green-tinted translucency so white text stays legible over bright blossoms */
+  --glass: rgba(228, 245, 235, 0.1);
+  --glass-strong: rgba(228, 245, 235, 0.18);
+  --stroke: rgba(232, 250, 240, 0.34);
   --blur: blur(22px) saturate(1.7);
+  /* layered surface fills — primary surfaces read brighter/closer.
+     Kept lower-alpha than before so the botanical backdrop refracts through. */
+  --surface: linear-gradient(155deg, rgba(1, 8, 6, 0.13), rgba(12, 40, 26, 0.06));
+  --surface-primary: linear-gradient(155deg, rgba(7, 8, 8, 0.2), rgba(12, 40, 26, 0.1));
 
   color: var(--text);
   font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Inter, sans-serif;
   font-size: 17px;
   line-height: 1.55;
-  background: linear-gradient(135deg, #080814 0%, #0d0d2e 50%, #14081e 100%) fixed;
-  background-size: cover;
+  background: #04120a;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   padding-bottom: 80px;
   width: 100%;
   max-width: none;
   display: block;
+  position: relative;
+  overflow-x: clip;
 }
 
-/* soft floating light blobs for extra depth */
-.glass-page::before {
+/* fixed full-viewport botanical scene the glass refracts */
+.glass-page .glass-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* the hidden displacement filter must not take layout space */
+.glass-page .glass-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* calm, barely-perceptible sway of the botanical layers */
+.glass-page .bg-sway { animation: glass-sway 90s ease-in-out infinite alternate; transform-origin: center; }
+.glass-page .bg-sway-slow { animation: glass-sway 140s ease-in-out infinite alternate; transform-origin: center; }
+
+@keyframes glass-sway {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-1.2%, 1%, 0); }
+}
+
+/* fine grain overlay kills the "plastic" flatness */
+.glass-page::after {
   content: "";
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(40% 40% at 18% 22%, rgba(255, 255, 255, 0.25), transparent 70%),
-    radial-gradient(36% 36% at 82% 14%, rgba(255, 120, 220, 0.3), transparent 70%),
-    radial-gradient(45% 45% at 70% 88%, rgba(80, 220, 255, 0.25), transparent 70%);
   pointer-events: none;
   z-index: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .glass-page .wrap {
@@ -49,12 +81,42 @@
 
 /* shared glass surface */
 .glass-page .panel {
-  background: var(--glass);
+  position: relative;
+  background: var(--surface);
   border: 1px solid var(--stroke);
   border-radius: 26px;
-  backdrop-filter: var(--blur);
-  -webkit-backdrop-filter: var(--blur);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  /* fallback: plain blur (all browsers, incl. Firefox). The liquid url(#liquid-glass)
+     override lives in an in-document <style> (GlassBackdrop) because Turbopack strips
+     fragment url() from bundled CSS. */
+  backdrop-filter: blur(16px) saturate(1.7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 22px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* specular sheen — a soft highlight sweeping the top-left edge (wet-glass rim) */
+.glass-page .panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 30%);
+  opacity: 0.85;
+}
+
+/* primary surfaces sit "closer" — brighter fill + deeper shadow */
+.glass-page .hero,
+.glass-page .edu {
+  background: var(--surface-primary);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 /* Hero */
@@ -66,6 +128,8 @@
 }
 
 .glass-page .chip {
+  position: relative;
+  z-index: 1;
   justify-self: start;
   padding: 8px 16px;
   border-radius: 999px;
@@ -77,6 +141,8 @@
 }
 
 .glass-page .hero h1 {
+  position: relative;
+  z-index: 1;
   font-size: clamp(2.6rem, 6vw, 5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -85,13 +151,22 @@
 }
 
 .glass-page .hero .lede {
+  position: relative;
+  z-index: 1;
   max-width: 640px;
   font-size: clamp(1.1rem, 1.6vw, 1.4rem);
   color: var(--muted);
   font-weight: 400;
 }
 
-.glass-page .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.glass-page .actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
 
 .glass-page .btn {
   display: inline-flex;
@@ -106,28 +181,50 @@
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
-  transition: transform 160ms ease, background 160ms ease;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
-.glass-page .btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.3); }
+.glass-page .btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
 .glass-page .btn.solid { background: rgba(255, 255, 255, 0.92); color: #1a1140; }
+.glass-page .btn.solid:hover { background: #ffffff; }
 
 /* Bento grid */
 .glass-page .bento {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
   margin-bottom: 22px;
+  perspective: 900px;
 }
 
-.glass-page .tile { padding: 26px; }
+.glass-page .tile {
+  padding: 26px;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  will-change: transform;
+}
+.glass-page .tile:hover {
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
 .glass-page .tile .num {
+  position: relative;
+  z-index: 1;
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
-.glass-page .tile .cap { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+.glass-page .tile .cap { position: relative; z-index: 1; margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
 
 .glass-page .section-title {
   font-size: 1.5rem;
@@ -139,6 +236,7 @@
 /* Experience cards */
 .glass-page .xp-list { display: grid; gap: 18px; }
 .glass-page .xp { padding: 28px; display: grid; gap: 14px; }
+.glass-page .xp > * { position: relative; z-index: 1; }
 .glass-page .xp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .glass-page .xp-date {
   padding: 6px 14px;
@@ -156,11 +254,12 @@
 /* strengths + skills bento */
 .glass-page .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .glass-page .s-card { padding: 26px; }
+.glass-page .s-card > * { position: relative; z-index: 1; }
 .glass-page .s-card h3 { font-size: 1.12rem; font-weight: 650; margin-bottom: 8px; }
 .glass-page .s-card p { color: var(--muted); line-height: 1.5; }
 
-.glass-page .skills { display: grid; gap: 18px; }
 .glass-page .skill-block { padding: 24px; }
+.glass-page .skill-block > * { position: relative; z-index: 1; }
 .glass-page .skill-block h3 { font-size: 1rem; font-weight: 650; margin-bottom: 14px; }
 .glass-page .pills { display: flex; flex-wrap: wrap; gap: 9px; }
 .glass-page .pill {
@@ -170,7 +269,9 @@
   border: 1px solid var(--stroke);
   font-size: 0.88rem;
   font-weight: 500;
+  transition: background 140ms ease, transform 140ms ease;
 }
+.glass-page .pill:hover { background: rgba(255, 255, 255, 0.32); transform: translateY(-1px); }
 
 /* education / closing */
 .glass-page .edu {
@@ -181,6 +282,7 @@
   padding: 38px;
   margin-top: 22px;
 }
+.glass-page .edu > * { position: relative; z-index: 1; }
 .glass-page .edu h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
 .glass-page .edu p { color: var(--muted); line-height: 1.55; max-width: 560px; margin-bottom: 18px; }
 .glass-page .edu .logo-badge {
@@ -204,4 +306,13 @@
 @media (max-width: 520px) {
   .glass-page .bento { grid-template-columns: 1fr 1fr; }
   .glass-page .wrap { padding-top: 80px; }
+}
+
+/* honor reduced-motion: no sway, no tilt, no hover lift */
+@media (prefers-reduced-motion: reduce) {
+  .glass-page .bg-sway,
+  .glass-page .bg-sway-slow { animation: none; }
+  .glass-page .tile { transform: none; transition: none; }
+  .glass-page .btn:hover,
+  .glass-page .pill:hover { transform: none; }
 }

@@ -4,8 +4,9 @@
     {
       "name": "personal-landing",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "apps/personal-landing", "run", "dev"],
-      "port": 3000
+      "runtimeArgs": ["--prefix", "apps/personal-landing", "run", "dev:auto"],
+      "port": 3000,
+      "autoPort": true
     }
   ]
 }

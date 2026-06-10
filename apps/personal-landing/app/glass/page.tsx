@@ -1,11 +1,14 @@
 import "./glass.css";
 import { profile, metrics, experiences, strengths, skillGroups, education } from "../data";
+import GlassBento from "./GlassBento";
+import GlassBackdrop from "./GlassBackdrop";
 
 export const metadata = { title: "Vi Nguyen — Glassmorphism" };
 
 export default function GlassPage() {
   return (
     <main className="glass-page">
+      <GlassBackdrop />
       <div className="wrap">
         <section className="hero panel">
           <span className="chip">{profile.location} · {profile.tagline}</span>
@@ -18,14 +21,7 @@ export default function GlassPage() {
           </div>
         </section>
 
-        <section className="bento" aria-label="Career metrics">
-          {metrics.map((m) => (
-            <div className="tile panel" key={m.label}>
-              <div className="num">{m.value}</div>
-              <div className="cap">{m.label}</div>
-            </div>
-          ))}
-        </section>
+        <GlassBento metrics={metrics} />
 
         <h2 className="section-title">Experience</h2>
         <section className="xp-list">
@@ -54,7 +50,7 @@ export default function GlassPage() {
         </section>
 
         <h2 className="section-title">Skills</h2>
-        <section className="grid-2 skills-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 18 }}>
+        <section className="grid-2 skills-grid">
           {skillGroups.map((g) => (
             <article className="skill-block panel" key={g.group}>
               <h3>{g.group}</h3>
